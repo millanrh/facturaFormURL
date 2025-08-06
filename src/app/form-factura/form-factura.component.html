@@ -1,0 +1,72 @@
+<div>
+    <form [formGroup]="facturaForm" (ngSubmit)="onSubmit()">
+        <label for="date">Fecha:</label>
+        <input type="date" formControlName="date" required>
+
+        <label for="photo">Image:</label>
+        <div class="file-upload">
+            <input type="file" id="image" (change)="onImageUpload($event)" accept="image/*" required>
+            <div id="image-container" *ngIf="imageUrl">
+                <h3>Images téléchargées</h3>
+                <div *ngFor="let image of images; let i=index" style="margin: 10px; display: inline-block;">
+                    <img [src]="imageUrl" width="200" height="200" alt="Preview" ngOptimizedImage>
+                    <button (click)="deleteImage(i)">Supprimer</button>
+                    <button (click)="printImage(img)">Imprimir</button>
+                    <button (click)="saveImage()">Guardar como</button>
+                <div>
+                    <label for="scale">Escala (%):</label>
+                    <input type="number" id="scalePercentage" formControlName ="scalePercentage" name="scalePercentage" min="1" max="100" required>
+                    <button (click)="resizeImage()">Redimensionar</button>
+                    <div *ngIf="resizedImageUrl">
+                        <h3>Imagen Redimensionada</h3>
+                        <img [src]="resizedImageUrl" alt="Imagen Redimensionada" />
+                        <button (click)="saveImage()">Guardar como</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <label for="description">Descripción:</label>
+    <input type="text" formControlName="description" required>
+    <label for="typeCost">Tipo de Costo:</label>
+    <select formControlName="typeCost" required>
+        <option value="">Seleccione...</option>
+        <option value="fixed">Fijo</option>
+        <option value="variable">Variable</option>
+        <option value="servicio">Servicio</option>
+        <option value="producto">Producto</option>
+        <!-- Agrega más opciones según sea necesario -->
+    </select>
+        <label for="taxable">Imponible:</label>
+        <input type="checkbox" formControlName="taxable">
+        <label for="tps">TPS:</label>
+        <input type="number" formControlName="tps" required>
+        <label for="tvq">TVQ:</label>
+        <input type="number" formControlName="tvq" required>
+        <label for="total">Total(USD):</label>
+        <input type="number" formControlName="total" required>
+        <button type="submit">Guardar</button>        
+    </form>
+
+    <div>
+        <h2>Lista de Facturas</h2>
+        <ul>
+            <li *ngFor="let factura of facturas; let i = index">
+                <div>
+                    Date: {{factura.date}} <br>
+                    Description: {{factura.description}} <br>
+                    TypeCost: {{factura.typeCost}} <br>
+                    Taxable: {{factura.taxable}} <br>
+                    TPS: {{factura.tps}} <br>
+                    TVQ: {{factura.tvq}} <br>
+                    Total: {{factura.total}} <br>
+                    <img *ngIf="factura.photo" [src]="factura.photo" style="width: 100px; height: auto;">
+                </div>
+                <button (click)="onEdit(i)">Editar</button>
+                <button (click)="onDelete(i)">Borrar</button>
+                <button (click)="printFactura(i)">Imprimir</button> <br>
+                {{ getJson() }}
+            </li>
+        </ul> 
+    </div>   
+</div>
